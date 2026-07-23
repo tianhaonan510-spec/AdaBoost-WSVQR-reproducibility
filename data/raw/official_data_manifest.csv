@@ -1,0 +1,4 @@
+dataset,file,source,rows,columns,sha256,validation
+Bone Density,bone_official.csv,Stanford ESL bone.data,485,idnum|age|gender|spnbmd,230e2372c17a5d58bd5c2a0a87a859c9189b73d787f84e811d3ddbfe22d1f85f,original text byte-identical=True
+Motorcycle,mcycle_official.csv,CRAN MASS 7.3-66 mcycle.rda,133,time|accel,d1a84c893667a70902638df10ac61e477e1afd1b0c18ba8c1a7d8c180504139e,official R object; 133 rows
+Engel,engel_official.csv,CRAN quantreg 6.1 engel.rda,235,income|foodexp,1ab6a5c4e884ef9ad624949d2b7e94652eccd75ba3905d1a46c85d28b153ec49,old local values max absolute difference=4.96e-07

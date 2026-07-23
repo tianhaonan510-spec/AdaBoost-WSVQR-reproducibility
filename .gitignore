@@ -1,0 +1,26 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Local caches and editor files
+.uv-cache/
+.DS_Store
+.idea/
+.vscode/
+
+# Experiment checkpoints and temporary files
+*.tmp
+*_checkpoint.csv
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.synctex.gz
