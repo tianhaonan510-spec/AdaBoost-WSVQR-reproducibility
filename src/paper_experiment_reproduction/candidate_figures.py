@@ -17,9 +17,9 @@ from .real_data_common import fit_predict, load_data, standardize
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "results" / "candidate_figures"
-SYNTHETIC = ROOT / "results/reference_type_ab/formal_corrected_eightmodel_20repeats.csv"
-REAL = ROOT / "results/real_data/formal_corrected_20repeats.csv"
+OUT = ROOT / "results" / "figures"
+SYNTHETIC = ROOT / "results/synthetic/detail_20repeats.csv"
+REAL = ROOT / "results/real_data/detail_20repeats.csv"
 TAUS = (0.10, 0.25, 0.50, 0.75, 0.90)
 METHODS = (
     "epsilon-SVQR", "Online-SVQR-incremental", "LPQR-local-linear", "SVQR",
@@ -315,12 +315,10 @@ def generate_multi_tau_weight_evolution() -> None:
 
 
 def main() -> None:
-    generate_boxplots()
     generate_composite_boxplots()
-    generate_weight_evolution()
     generate_multi_tau_weight_evolution()
     generate_real_fit_figures()
-    print(f"Candidate figures written to {OUT}")
+    print(f"Paper figures written to {OUT}")
 
 
 if __name__ == "__main__":

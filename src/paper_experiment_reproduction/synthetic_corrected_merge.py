@@ -53,7 +53,7 @@ def main() -> None:
         means, sds = grouped.mean(), grouped.std()
         mean_lines.extend([
             r"\begin{table}[htbp]", r"\centering",
-            rf"\caption{{Results on Simulation {dataset} (means over 20 matched repeats)}}",
+            rf"\caption{{Results on Simulation {dataset} (means over 20 matched repetitions)}}",
             r"\resizebox{\textwidth}{!}{%", r"\begin{tabular}{llrrrrrrrr}",
             r"\toprule",
             "Quantile & Indices & " + " & ".join(LABELS[m] for m in METHODS) + r" \\",
@@ -77,7 +77,7 @@ def main() -> None:
 
         sd_lines.extend([
             r"\begin{table}[htbp]", r"\centering",
-            rf"\caption{{Standard deviations on Simulation {dataset} over 20 matched repeats}}",
+            rf"\caption{{Standard deviations on Simulation {dataset} over 20 matched repetitions}}",
             r"\resizebox{\textwidth}{!}{%", r"\begin{tabular}{llrrrrrrrr}",
             r"\toprule",
             "Quantile & Indices & " + " & ".join(LABELS[m] for m in METHODS) + r" \\",

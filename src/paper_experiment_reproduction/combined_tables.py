@@ -1,4 +1,4 @@
-"""Generate manuscript-style eight-model tables from matched 20 repeats."""
+"""Generate the manuscript simulation tables from the public final results."""
 
 from __future__ import annotations
 
@@ -8,11 +8,9 @@ import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parents[2]
-CORE = ROOT / "results/reference_type_ab/formal_20repeats_3fold.csv"
-NEW = ROOT / "results/reference_type_ab/online_lpqr_formal_20repeats.csv"
-BASE = ROOT / "results/reference_type_ab/baseline_formal_20repeats.csv"
-SUMMARY = ROOT / "results/reference_type_ab/combined_eightmodel_20repeats_summary.csv"
-TABLES = ROOT / "results/reference_type_ab/combined_eightmodel_20repeats_tables.tex"
+DETAIL = ROOT / "results/synthetic/detail_20repeats.csv"
+SUMMARY = ROOT / "results/synthetic/summary_20repeats.csv"
+TABLES = ROOT / "results/synthetic/mean_tables.tex"
 METHODS = [
     "epsilon-SVQR", "Online-SVQR-incremental", "LPQR-local-linear",
     "SVQR", "SVWQR", "Ada-WSVQR", "TSVQR", "Ada-TSVQR",
@@ -21,7 +19,7 @@ LABELS = {
     "epsilon-SVQR": r"$\varepsilon$-SVQR",
     "SVQR": "SVQR",
     "SVWQR": "SVWQR",
-    "Online-SVQR-incremental": "OnlineSVQR",
+    "Online-SVQR-incremental": "Online-SVQR",
     "LPQR-local-linear": "LPQR",
     "Ada-WSVQR": "Ada-WSVQR",
     "TSVQR": "TSVQR",
@@ -29,17 +27,13 @@ LABELS = {
 }
 METRICS = [
     ("response_risk", "Risk", 5),
-    ("response_rmse", "RMSE", 4),
-    ("response_mae", "MAE", 4),
-    ("response_mape", "MAPE", 4),
+    ("truth_risk", r"$\mathrm{Risk}_Q$", 5),
+    ("truth_rmse", r"$\mathrm{RMSE}_Q$", 4),
 ]
 
 
 def main() -> None:
-    data = pd.concat(
-        [pd.read_csv(CORE), pd.read_csv(NEW), pd.read_csv(BASE)],
-        ignore_index=True,
-    )
+    data = pd.read_csv(DETAIL)
     keys = ["dataset", "tau", "method"]
     columns = [name for name, _, _ in METRICS]
     summary = data.groupby(keys, as_index=False)[columns].agg(["mean", "std"])
@@ -56,7 +50,7 @@ def main() -> None:
         lines.extend([
             r"\begin{table}[htbp]",
             r"\centering",
-            rf"\caption{{20-repeat results on {dataset}}}",
+            rf"\caption{{Results on Simulation {dataset} (means over 20 matched repetitions)}}",
             r"\resizebox{\textwidth}{!}{%",
             r"\begin{tabular}{llrrrrrrrr}",
             r"\toprule",

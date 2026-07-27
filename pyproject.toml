@@ -23,9 +23,7 @@ run-real-data-twin-corrected = "paper_experiment_reproduction.real_data_twin_cor
 merge-real-data-corrected = "paper_experiment_reproduction.real_data_corrected_merge:main"
 run-synthetic-twin-corrected = "paper_experiment_reproduction.synthetic_twin_corrected:main"
 merge-synthetic-corrected = "paper_experiment_reproduction.synthetic_corrected_merge:main"
-audit-final-results = "paper_experiment_reproduction.final_consistency_audit:main"
 generate-paper-figures = "paper_experiment_reproduction.candidate_figures:main"
-redraw-eda-figures = "paper_experiment_reproduction.redraw_eda_figures:main"
 
 [build-system]
 requires = ["uv_build>=0.11.26,<0.12.0"]

@@ -76,7 +76,7 @@ def main() -> None:
         subset = subset[subset.dataset == dataset]
         lines.extend([
             "\\begin{table}[htbp]", "\\centering", "\\small",
-            f"\\caption{{Results on {title} (means over 20 matched repeats)}}",
+            f"\\caption{{Results on {title} (means over 20 matched repetitions)}}",
             f"\\label{{tab:real-{dataset}-20}}",
             "\\resizebox{\\textwidth}{!}{%",
             "\\begin{tabular}{l" + "r" * len(METHODS) + "}",
@@ -102,7 +102,7 @@ def main() -> None:
         lines.extend(["\\end{tabular}%", "}", "\\end{table}", ""])
         sd_lines.extend([
             "\\begin{table}[htbp]", "\\centering", "\\small",
-            f"\\caption{{Standard deviations on {title} over 20 matched repeats}}",
+            f"\\caption{{Standard deviations on {title} over 20 matched repetitions}}",
             f"\\label{{tab:real-{dataset}-20-sd}}",
             "\\resizebox{\\textwidth}{!}{%",
             "\\begin{tabular}{l" + "r" * len(METHODS) + "}",

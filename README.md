@@ -89,13 +89,6 @@ uv run summarize-real-data \
   --tables results/real_data/formal_corrected_20repeats_tables.tex
 ```
 
-After both workflows have completed, the internal provenance audit can be run
-with:
-
-```bash
-uv run audit-final-results
-```
-
 ## Reproducibility conventions
 
 - All hyperparameters are selected using three-fold cross-validation within
@@ -108,8 +101,6 @@ uv run audit-final-results
   subject identifier.
 - Standardization parameters are estimated from the training portion only.
 - Ada-WSVQR and Ada-TSVQR use five boosting rounds.
-- GPQR is not included in the final experiment because the simulation designs
-  and benchmark data do not define a group structure for a group penalty.
 
 ## Reported criteria
 
