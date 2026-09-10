@@ -39,6 +39,8 @@ def evaluate(method, xtr, ytr, xte, yte, truth, tau, seed):
         scores = []
         for index, validation in enumerate(folds):
             training = np.concatenate([fold for j, fold in enumerate(folds) if j != index])
+            if method == "SVWQR":
+                training = np.sort(training)
             fitted = predict(method, xtr[training], ytr[training], xtr[validation], tau, c, variance, third)
             scores.append(metrics(ytr[validation], fitted, tau)["risk"])
         candidate = (float(np.mean(scores)), c, variance, third)

@@ -7,6 +7,7 @@
     "synthetic cells each have 20 repeats": true,
     "synthetic seeds match protocol": true,
     "synthetic main metrics are finite": true,
+    "synthetic excludes GPQR": true,
     "synthetic twin C uses literature powers": true,
     "synthetic six unaffected methods are preserved": true,
     "real data has 2400 rows": true,
@@ -15,6 +16,7 @@
     "real-data cells each have 20 repeats": true,
     "real-data split seeds match protocol": true,
     "real-data main metrics are finite": true,
+    "real data excludes GPQR": true,
     "real twin effective C uses literature powers": true,
     "real six unaffected methods are preserved": true,
     "official dataset hashes match manifest": true,
@@ -23,5 +25,5 @@
   },
   "synthetic_rows": 4800,
   "real_rows": 2400,
-  "check_count": 19
+  "check_count": 21
 }
