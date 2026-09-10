@@ -26,7 +26,11 @@ Learning Framework for Weighted Support Vector Quantile Regression.”**
 
 The final experiments compare eight methods:
 `epsilon-SVQR`, `Online-SVQR-incremental`, `LPQR-local-linear`, `SVQR`,
-`SVWQR`, `Ada-WSVQR`, `TSVQR`, and `Ada-TSVQR`.
+`WSVQR`, `Ada-WSVQR`, `TSVQR`, and `Ada-TSVQR`.
+
+For backward compatibility with the archived result files, WSVQR retains the
+legacy internal identifier `SVWQR` in CSV records and programmatic method keys.
+All manuscript-facing tables, figures, and documentation use `WSVQR`.
 
 ## Environment
 
@@ -95,7 +99,7 @@ uv run summarize-real-data \
   the training data only.
 - The selection criterion is mean validation quantile Risk.
 - All eight methods share the same generated data or outer train/test split
-  within each matched repetition.
+  within each repetition.
 - Simulations use seeds determined by the repetition and design.
 - Real-data splits use deterministic split seeds. Bone Density is split by
   subject identifier.
@@ -104,9 +108,8 @@ uv run summarize-real-data \
 
 ## Reported criteria
 
-For simulations, the formal tables report empirical quantile Risk,
-true-quantile \(\mathrm{Risk}_Q\), and true-quantile
-\(\mathrm{RMSE}_Q\). For real data, they report empirical quantile Risk,
+For simulations, the formal tables report empirical quantile Risk and
+true-quantile \(\mathrm{RMSE}_Q\). For real data, they report empirical quantile Risk,
 coverage probability \(p_\tau\), and absolute coverage error
 \(E_\tau=|p_\tau-\tau|\).
 

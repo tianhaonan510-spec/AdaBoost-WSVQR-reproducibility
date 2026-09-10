@@ -1,4 +1,4 @@
-"""Parameter grids and training-only selection for epsilon-SVQR and SVWQR."""
+"""Parameter grids and training-only selection for epsilon-SVQR and WSVQR."""
 
 from __future__ import annotations
 

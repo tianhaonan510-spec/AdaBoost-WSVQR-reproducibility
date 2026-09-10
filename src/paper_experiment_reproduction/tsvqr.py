@@ -100,7 +100,7 @@ def fit_ada_tsvqr(
     c1: float,
     c2: float,
     variance: float,
-    rounds: int = 10,
+    rounds: int = 5,
     loss_scale_quantile: float = 0.90,
     solver_ridge: float = 1e-8,
 ) -> list[tuple[float, TSVQRModel]]:

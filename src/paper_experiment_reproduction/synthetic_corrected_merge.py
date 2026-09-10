@@ -14,8 +14,7 @@ from .combined_tables import LABELS, METHODS, ROOT
 # Xu et al. (2015), equations (26)--(27).
 METRICS = (
     ("response_risk", "Risk", 5),
-    ("truth_risk", r"Risk$_Q$", 5),
-    ("truth_rmse", r"RMSE$_Q$", 4),
+    ("truth_rmse", r"$\mathrm{RMSE}_Q$", 5),
 )
 
 
@@ -38,7 +37,7 @@ def main() -> None:
         raise RuntimeError("corrected synthetic merge has non-finite metrics")
     data.to_csv(result_dir / "formal_corrected_eightmodel_20repeats.csv", index=False)
 
-    summary_columns = metric_columns
+    summary_columns = ["response_risk", "truth_risk", "truth_rmse"]
     summary = data.groupby(["dataset", "tau", "method"])[summary_columns].agg(["mean", "std"])
     summary.columns = [f"{metric}_{stat}" for metric, stat in summary.columns]
     summary.reset_index().to_csv(
@@ -52,11 +51,11 @@ def main() -> None:
         grouped = subset.groupby(["tau", "method"])[metric_columns]
         means, sds = grouped.mean(), grouped.std()
         mean_lines.extend([
-            r"\begin{table}[htbp]", r"\centering",
-            rf"\caption{{Results on Simulation {dataset} (means over 20 matched repetitions)}}",
+            r"\begin{table}[htbp]", r"\centering", r"\color{red}",
+            rf"\caption{{Results on Simulation {dataset} (means over 20 Monte Carlo replications)}}",
             r"\resizebox{\textwidth}{!}{%", r"\begin{tabular}{llrrrrrrrr}",
             r"\toprule",
-            "Quantile & Indices & " + " & ".join(LABELS[m] for m in METHODS) + r" \\",
+            "Quantile & Metric & " + " & ".join(LABELS[m] for m in METHODS) + r" \\",
             r"\midrule",
         ])
         taus = sorted(subset.tau.unique())
@@ -67,7 +66,9 @@ def main() -> None:
                 cells = []
                 for value in values:
                     text = f"{value:.{digits}f}"
-                    cells.append(rf"\textbf{{{text}}}" if np.isclose(value, minimum) else text)
+                    cells.append(
+                        rf"\textbf{{{text}}}" if abs(value - minimum) < 1e-12 else text
+                    )
                 tau_text = rf"$\tau={tau:.2f}$" if metric_index == 0 else ""
                 mean_lines.append(f"{tau_text} & {label} & " + " & ".join(cells) + r" \\")
             if tau != taus[-1]:
@@ -76,11 +77,11 @@ def main() -> None:
                            r"\end{table}", ""])
 
         sd_lines.extend([
-            r"\begin{table}[htbp]", r"\centering",
-            rf"\caption{{Standard deviations on Simulation {dataset} over 20 matched repetitions}}",
+            r"\begin{table}[htbp]", r"\centering", r"\color{red}",
+            rf"\caption{{Standard deviations on Simulation {dataset} over 20 Monte Carlo replications}}",
             r"\resizebox{\textwidth}{!}{%", r"\begin{tabular}{llrrrrrrrr}",
             r"\toprule",
-            "Quantile & Indices & " + " & ".join(LABELS[m] for m in METHODS) + r" \\",
+            "Quantile & Metric & " + " & ".join(LABELS[m] for m in METHODS) + r" \\",
             r"\midrule",
         ])
         for tau in taus:

@@ -18,7 +18,7 @@ METHODS = [
 LABELS = {
     "epsilon-SVQR": r"$\varepsilon$-SVQR",
     "SVQR": "SVQR",
-    "SVWQR": "SVWQR",
+    "SVWQR": "WSVQR",
     "Online-SVQR-incremental": "Online-SVQR",
     "LPQR-local-linear": "LPQR",
     "Ada-WSVQR": "Ada-WSVQR",
@@ -27,16 +27,16 @@ LABELS = {
 }
 METRICS = [
     ("response_risk", "Risk", 5),
-    ("truth_risk", r"$\mathrm{Risk}_Q$", 5),
-    ("truth_rmse", r"$\mathrm{RMSE}_Q$", 4),
+    ("truth_rmse", r"$\mathrm{RMSE}_Q$", 5),
 ]
+SUMMARY_COLUMNS = ["response_risk", "truth_risk", "truth_rmse"]
 
 
 def main() -> None:
     data = pd.read_csv(DETAIL)
     keys = ["dataset", "tau", "method"]
     columns = [name for name, _, _ in METRICS]
-    summary = data.groupby(keys, as_index=False)[columns].agg(["mean", "std"])
+    summary = data.groupby(keys, as_index=False)[SUMMARY_COLUMNS].agg(["mean", "std"])
     summary.columns = [
         "_".join(part for part in column if part) for column in summary.columns
     ]
@@ -50,11 +50,12 @@ def main() -> None:
         lines.extend([
             r"\begin{table}[htbp]",
             r"\centering",
-            rf"\caption{{Results on Simulation {dataset} (means over 20 matched repetitions)}}",
+            r"\color{red}",
+            rf"\caption{{Results on Simulation {dataset} (means over 20 Monte Carlo replications)}}",
             r"\resizebox{\textwidth}{!}{%",
             r"\begin{tabular}{llrrrrrrrr}",
             r"\toprule",
-            "Quantile & Indices & " + " & ".join(LABELS[m] for m in METHODS) + r" \\",
+            "Quantile & Metric & " + " & ".join(LABELS[m] for m in METHODS) + r" \\",
             r"\midrule",
         ])
         for tau in sorted(subset["tau"].unique()):

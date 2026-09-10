@@ -91,7 +91,7 @@ def fit_svwqr(
     variance: float,
     gamma: float,
 ) -> KernelQuantileModel:
-    """Xu et al. (2015) SVWQR with the paper's ascending lag weights."""
+    """Xu et al. (2015) WSVQR with the paper's ascending lag weights."""
     weights = ascending_weights(len(y), gamma)
     # fit_svqr's mean_one representation divides by mean(q); multiplying C
     # by mean(q) restores the exact box bounds C*tau*q_i.

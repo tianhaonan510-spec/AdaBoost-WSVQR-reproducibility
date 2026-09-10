@@ -24,15 +24,13 @@ LABELS = {
     "epsilon-SVQR": r"$\varepsilon$-SVQR",
     "Online-SVQR-incremental": "Online-SVQR",
     "LPQR-local-linear": "LPQR",
-    "SVQR": "SVQR", "SVWQR": "SVWQR", "Ada-WSVQR": "Ada-WSVQR",
+    "SVQR": "SVQR", "SVWQR": "WSVQR", "Ada-WSVQR": "Ada-WSVQR",
     "TSVQR": "TSVQR", "Ada-TSVQR": "Ada-TSVQR",
 }
 
 
 def fmt(value: float) -> str:
-    if abs(value) < 0.1:
-        return f"{value:.5f}"
-    return f"{value:.4f}"
+    return f"{value:.5f}"
 
 
 def main() -> None:
@@ -75,13 +73,13 @@ def main() -> None:
         subset = summary.reset_index()
         subset = subset[subset.dataset == dataset]
         lines.extend([
-            "\\begin{table}[htbp]", "\\centering", "\\small",
-            f"\\caption{{Results on {title} (means over 20 matched repetitions)}}",
+            "\\begin{table}[htbp]", "\\centering", "\\small", "\\color{red}",
+            f"\\caption{{Results on {title} (means over 20 repeated random data splits)}}",
             f"\\label{{tab:real-{dataset}-20}}",
             "\\resizebox{\\textwidth}{!}{%",
             "\\begin{tabular}{l" + "r" * len(METHODS) + "}",
             "\\toprule",
-            "Index & " + " & ".join(LABELS[method] for method in METHODS) + " \\\\",
+            "Metric & " + " & ".join(LABELS[method] for method in METHODS) + " \\\\",
             "\\midrule",
         ])
         for tau in sorted(subset.tau.unique()):
@@ -101,12 +99,12 @@ def main() -> None:
         lines[-1] = "\\bottomrule"
         lines.extend(["\\end{tabular}%", "}", "\\end{table}", ""])
         sd_lines.extend([
-            "\\begin{table}[htbp]", "\\centering", "\\small",
-            f"\\caption{{Standard deviations on {title} over 20 matched repetitions}}",
+            "\\begin{table}[htbp]", "\\centering", "\\small", "\\color{red}",
+            f"\\caption{{Standard deviations on {title} over 20 repeated random data splits}}",
             f"\\label{{tab:real-{dataset}-20-sd}}",
             "\\resizebox{\\textwidth}{!}{%",
             "\\begin{tabular}{l" + "r" * len(METHODS) + "}",
-            "\\toprule", "Index & " + " & ".join(LABELS[method] for method in METHODS) + r" \\", "\\midrule",
+            "\\toprule", "Metric & " + " & ".join(LABELS[method] for method in METHODS) + r" \\", "\\midrule",
         ])
         for tau in sorted(subset.tau.unique()):
             sd_lines.append(f"\\multicolumn{{{len(METHODS)+1}}}{{c}}{{${{\\tau}}={tau:.2f}$}} " + r"\\")

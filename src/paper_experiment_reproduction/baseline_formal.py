@@ -1,4 +1,4 @@
-"""Resumable 20-repeat experiment for epsilon-SVQR and SVWQR."""
+"""Resumable 20-repeat experiment for epsilon-SVQR and WSVQR."""
 
 from __future__ import annotations
 

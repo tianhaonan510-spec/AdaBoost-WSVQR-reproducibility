@@ -1,4 +1,4 @@
-"""Twenty matched repetitions on three verified real data sets, with checkpoints."""
+"""Twenty repeated random train/test splits on three verified real data sets."""
 
 from __future__ import annotations
 

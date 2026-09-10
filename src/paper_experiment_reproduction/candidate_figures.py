@@ -29,7 +29,7 @@ LABELS = {
     "epsilon-SVQR": r"$\varepsilon$-SVQR",
     "Online-SVQR-incremental": "Online-SVQR",
     "LPQR-local-linear": "LPQR",
-    "SVQR": "SVQR", "SVWQR": "SVWQR", "Ada-WSVQR": "Ada-WSVQR",
+    "SVQR": "SVQR", "SVWQR": "WSVQR", "Ada-WSVQR": "Ada-WSVQR",
     "TSVQR": "TSVQR", "Ada-TSVQR": "Ada-TSVQR",
 }
 COLORS = ["#0072B2", "#D55E00", "#E69F00", "#CC79A7", "#009E73"]
@@ -61,11 +61,12 @@ def boxplot_panel(frame: pd.DataFrame, dataset: str, metric: str, real: bool) ->
             median.set(color="#b2182b", linewidth=1.5)
         ax.set_xticks(range(1, len(METHODS) + 1), [LABELS[m] for m in METHODS], rotation=38, ha="right")
         ax.set_title(rf"$\tau={tau:.2f}$")
-        ax.set_ylabel("Risk" if real else r"$\mathrm{Risk}_Q$")
+        ax.set_ylabel("Risk")
         ax.grid(axis="y", alpha=0.3)
     axes[1, 2].axis("off")
     kind = "real data" if real else "simulation"
-    fig.suptitle(f"{dataset}: 20-repeat {kind} distribution", fontsize=14, fontweight="bold")
+    repetition = "20 repeated splits" if real else "20 Monte Carlo replications"
+    fig.suptitle(f"{dataset}: {kind} distribution over {repetition}", fontsize=14, fontweight="bold")
     save(fig, f"boxplot_{dataset.lower()}_{metric}")
 
 
@@ -73,7 +74,7 @@ def generate_boxplots() -> None:
     synthetic = pd.read_csv(SYNTHETIC)
     real = pd.read_csv(REAL)
     for dataset in ("A1", "A2", "A3", "B1", "B2", "B3"):
-        boxplot_panel(synthetic, dataset, "truth_risk", real=False)
+        boxplot_panel(synthetic, dataset, "response_risk", real=False)
     for dataset in ("bone", "motorcycle", "engel"):
         boxplot_panel(real, dataset, "risk", real=True)
 
@@ -119,16 +120,16 @@ def generate_composite_boxplots() -> None:
     synthetic = pd.read_csv(SYNTHETIC)
     real = pd.read_csv(REAL)
     composite_boxplot(
-        synthetic, ("A1", "A2", "A3"), "truth_risk", "boxplot_composite_type_a",
-        r"Type A simulations: 20-repeat $\mathrm{Risk}_Q$ distributions", r"$\mathrm{Risk}_Q$",
+        synthetic, ("A1", "A2", "A3"), "response_risk", "boxplot_composite_type_a",
+        "Type A simulations: 20-replication Risk distributions", "Risk",
     )
     composite_boxplot(
-        synthetic, ("B1", "B2", "B3"), "truth_risk", "boxplot_composite_type_b",
-        r"Type B simulations: 20-repeat $\mathrm{Risk}_Q$ distributions", r"$\mathrm{Risk}_Q$",
+        synthetic, ("B1", "B2", "B3"), "response_risk", "boxplot_composite_type_b",
+        "Type B simulations: 20-replication Risk distributions", "Risk",
     )
     composite_boxplot(
         real, ("bone", "motorcycle", "engel"), "risk", "boxplot_composite_real",
-        "Real data: 20-repeat Risk distributions", "Risk",
+        "Real data: Risk distributions over 20 repeated splits", "Risk",
     )
 
 
@@ -180,11 +181,11 @@ def generate_real_fit_figures() -> None:
                     ax.scatter(x[:, 0], y, s=13, color="#777777", alpha=0.48, label="Observations")
                 for color, tau in zip((COLORS[0], COLORS[2], COLORS[4]), (0.10, 0.50, 0.90)):
                     ax.plot(x_axis, curves[(base, tau, group)], color=color, linestyle="--", linewidth=1.8,
-                            label=rf"{base}, $\tau={tau:.1f}$")
+                            label=rf"{LABELS[base]}, $\tau={tau:.1f}$")
                     ax.plot(x_axis, curves[(ada, tau, group)], color=color, linestyle="-", linewidth=2.2,
-                            label=rf"{ada}, $\tau={tau:.1f}$")
+                            label=rf"{LABELS[ada]}, $\tau={tau:.1f}$")
                 suffix = f" ({group})" if group else ""
-                ax.set_title(f"{base} versus {ada}{suffix}")
+                ax.set_title(f"{LABELS[base]} versus {LABELS[ada]}{suffix}")
                 ax.set_xlabel("age" if dataset == "bone" else ("time" if dataset == "motorcycle" else "income"))
                 ax.set_ylabel("spnbmd" if dataset == "bone" else ("accel" if dataset == "motorcycle" else "foodexp"))
                 ax.grid(alpha=0.25)
@@ -294,11 +295,11 @@ def generate_multi_tau_weight_evolution() -> None:
         matrix = np.vstack(history)[:, order]
         image = ax.imshow(matrix, aspect="auto", cmap="magma", interpolation="nearest")
         ax.set_title(rf"$\tau={tau:.2f}$", fontsize=13)
-        ax.set_xlabel("Samples ordered by $x$")
+        ax.set_xlabel("Observations ordered by $x$")
         if col == 0:
-            ax.set_ylabel("Weight state")
+            ax.set_ylabel("Boosting stage")
         ax.set_yticks(range(len(history)), [f"$q^{{({i+1})}}$" for i in range(len(history))])
-        fig.colorbar(image, ax=ax, fraction=0.045, pad=0.02, label="Probability weight")
+        fig.colorbar(image, ax=ax, fraction=0.045, pad=0.02, label="Observation probability")
 
         ax = axes[1, col]
         for round_index, (error, ratio) in enumerate(zip(errors, ratios), 1):
@@ -309,7 +310,7 @@ def generate_multi_tau_weight_evolution() -> None:
             ax.set_ylabel(r"$q_i^{(t+1)}/q_i^{(t)}$")
         ax.grid(alpha=0.25)
         ax.legend(fontsize=7.4, ncol=2)
-    fig.suptitle(f"Ada-WSVQR quantile-dependent weight evolution: {dataset}, seed={seed}",
+    fig.suptitle(f"Evolution of Ada-WSVQR observation probabilities: {dataset}, seed={seed}",
                  fontsize=15, fontweight="bold")
     save(fig, "ada_weight_evolution_A1_multi_tau")
 

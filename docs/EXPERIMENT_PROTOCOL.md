@@ -8,7 +8,7 @@ The final comparison contains six benchmark methods and two proposed methods:
 2. Online-SVQR-incremental;
 3. LPQR-local-linear;
 4. SVQR;
-5. SVWQR;
+5. WSVQR;
 6. TSVQR;
 7. Ada-WSVQR;
 8. Ada-TSVQR.
@@ -20,9 +20,17 @@ Ada-WSVQR and Ada-TSVQR use five boosting rounds.
 Hyperparameters are selected by three-fold cross-validation performed only
 within each training set. Mean validation quantile Risk is minimized.
 
-- RBF variance for the kernel methods:
+- RBF variance for epsilon-SVQR, SVQR, WSVQR, TSVQR, Ada-WSVQR, and
+  Ada-TSVQR in the synthetic experiments:
   `{0.25, 0.5, 1, 2, 4}`.
-- `C` for epsilon-SVQR, SVQR, and SVWQR:
+- RBF variance for Online-SVQR in the synthetic experiments:
+  `{0.5, 1, 2}`.
+- RBF variance for epsilon-SVQR, Online-SVQR, SVQR, WSVQR, and Ada-WSVQR
+  in the real-data applications:
+  `{2^-4, 2^-3, ..., 2^6}`.
+- RBF variance for TSVQR and Ada-TSVQR in the real-data applications:
+  `{2^-4, 2^-3, ..., 2^5}`.
+- `C` for epsilon-SVQR, SVQR, and WSVQR:
   `{8, 32, 128, 512, 2048}`.
 - `C` for Ada-WSVQR:
   `{128, 512, 2048, 8192, 32768}`.
@@ -30,11 +38,11 @@ within each training set. Mean validation quantile Risk is minimized.
   `{2^-8, 2^-7, ..., 2^8}`.
 - Epsilon ratio:
   `{0.001, 0.01, 0.05, 0.10, 0.20, 0.50}`.
-- SVWQR weight parameter:
+- WSVQR weight parameter:
   `{0, 0.10, 0.50, 1.50, 3, 5}`.
 - Online-SVQR:
-  `C` in `{32, 128}`, RBF variance in `{0.5, 1, 2}`, epsilon ratio in
-  `{0.01, 0.10, 0.20}`, and batch size in `{50, 100}`.
+  `C` in `{32, 128}`, epsilon ratio in `{0.01, 0.10, 0.20}`, and batch size
+  in `{50, 100}`.
 - LPQR bandwidth ratios for simulations:
   `{0.025, 0.05, 0.10, 0.20, 0.40, 0.80}`.
 - LPQR bandwidths for real data:
@@ -59,14 +67,15 @@ Type B uses location and scale functions based on `6 sin(pi/2-x)` and
 errors. When the Type B scale is negative, the probability level is reversed
 when evaluating the true conditional quantile.
 
-Twenty matched repetitions are used. All methods receive the same generated
-training and test observations within a repetition. The data seed is
+Twenty independent Monte Carlo replications are used. All methods receive the
+same generated training and test observations within a replication. The data seed is
 `10000 * repetition + design_index`.
 
 ## Real data
 
-Each data set is independently split into 80% training and 20% test
-observations in each of 20 matched repetitions. Bone Density is split by
+For each data set, 20 repeated random splits assign 80% of the observations to
+training and 20% to testing. All methods use the same observations within each
+split. Bone Density is split by
 subject identifier to prevent observations from the same subject appearing in
 both sets. Standardization parameters are estimated from the training portion
 only.
@@ -76,8 +85,9 @@ repeat and data-set indices in the stored result files.
 
 ## Formal metrics
 
-Simulation tables contain empirical quantile Risk, true-quantile
-`Risk_Q`, and true-quantile `RMSE_Q`.
+Simulation tables contain empirical quantile Risk and true-quantile
+`RMSE_Q`. The retained `truth_risk` field in the detailed
+CSV is an internal diagnostic and is not a formal reported criterion.
 
 Real-data tables contain empirical quantile Risk, coverage probability
 `p_tau`, and absolute coverage error `E_tau = |p_tau - tau|`.
